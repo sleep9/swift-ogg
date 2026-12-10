@@ -17,7 +17,7 @@
 import Foundation
 
 import YbridOpus
-import YbridOgg
+import LibOgg
 
 // MARK: - OpusError
 internal enum OpusError: Error {

@@ -15,15 +15,23 @@ let package = Package(
             url: "https://github.com/vector-im/opus-swift",
             from: "0.8.4"),
         .package(
-            name: "YbridOgg",
-            url: "https://github.com/vector-im/ogg-swift.git",
-            from: "0.8.3")
+            url: "https://github.com/HealsCodes/ogg-swift",
+            from: "1.3.5"
+        )
     ],
     targets: [
         // To debug with a local framework
 //        .binaryTarget(name: "YbridOpus", path: "YbridOpus.xcframework"),
         .target(name: "Copustools", path: "Sources/SupportingFiles/Dependencies/Copustools"),
-        .target(name: "SwiftOGG", dependencies: ["YbridOpus", "YbridOgg", "Copustools"], path: "Sources/SwiftOgg"),
+        .target(
+            name: "SwiftOGG",
+            dependencies: [
+                "YbridOpus",
+                .product(name: "LibOgg", package: "ogg-swift"),
+                "Copustools"
+            ],
+            path: "Sources/SwiftOgg"
+        ),
         .testTarget(name: "EncoderDecoderTests", dependencies: ["SwiftOGG"], resources: [.process("Resources")]),
     ]
 )

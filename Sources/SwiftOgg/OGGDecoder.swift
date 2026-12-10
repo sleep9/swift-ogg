@@ -16,7 +16,7 @@
 
 import Foundation
 import YbridOpus
-import YbridOgg
+import LibOgg
 import Copustools
 
 public class OGGDecoder {

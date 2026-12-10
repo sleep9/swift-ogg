@@ -17,7 +17,7 @@
 import Foundation
 import AudioToolbox
 import YbridOpus
-import YbridOgg
+import LibOgg
 
 
 public class OGGEncoder {
